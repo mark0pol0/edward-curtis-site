@@ -1,0 +1,52 @@
+---
+interface Props {
+  quote: string;
+  attribution?: string;
+}
+
+const { quote, attribution = 'E. S. Curtis' } = Astro.props;
+---
+{quote && (
+  <blockquote class="quote-block">
+    <span class="quote-block__mark" aria-hidden="true">&ldquo;</span>
+    <p class="quote-block__text">{quote}</p>
+    {attribution && <cite class="quote-block__attribution">&mdash; {attribution}</cite>}
+  </blockquote>
+)}
+
+<style>
+  .quote-block {
+    position: relative;
+    padding-left: var(--space-xl);
+  }
+
+  .quote-block__mark {
+    position: absolute;
+    left: -8px;
+    top: -16px;
+    font-family: var(--font-heading);
+    font-size: 72px;
+    font-weight: 300;
+    color: var(--aged-brass);
+    line-height: 1;
+    opacity: 0.6;
+  }
+
+  .quote-block__text {
+    font-family: var(--font-quote);
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--warm-white);
+    margin-bottom: var(--space-md);
+  }
+
+  .quote-block__attribution {
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--driftwood);
+  }
+</style>

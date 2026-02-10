@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Check for pre-filled subject from query params
+const subject = Astro.url.searchParams.get('subject') || '';
+---
+<BaseLayout title="Contact" description="Contact Mountain Hawk Fine Prints to inquire about Edward S. Curtis prints.">
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <span class="label" style="color: var(--aged-brass);">Get in Touch</span>
+      <h1>Contact</h1>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="contact-content" style="background: var(--museum-linen);">
+    <div class="container">
+      <div class="contact__inner">
+        <!-- Contact Info -->
+        <div class="contact__info reveal">
+          <h2 style="color: var(--deep-umber);">Mountain Hawk Fine Prints</h2>
+          <hr class="brass-rule" />
+          <dl class="contact__details">
+            <div class="contact__detail">
+              <dt>Phone</dt>
+              <dd><a href="tel:7203317215">720-331-7215</a></dd>
+            </div>
+            <div class="contact__detail">
+              <dt>Email</dt>
+              <dd><a href="mailto:curtisprints@comcast.net">curtisprints@comcast.net</a></dd>
+            </div>
+          </dl>
+          <p class="contact__note">
+            We welcome your inquiries about any of our Edward S. Curtis prints. Whether you're interested in learning more about a specific image, exploring framing options, or discussing a purchase, we're here to help.
+          </p>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact__form-wrap reveal" data-delay="200">
+          <h3 style="color: var(--deep-umber);">Send a Message</h3>
+          <hr class="brass-rule" />
+          <form class="contact__form" id="contact-form" action={`mailto:curtisprints@comcast.net`} method="post" enctype="text/plain">
+            <div class="form-group">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" id="name" name="name" required class="form-input" />
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" id="email" name="email" required class="form-input" />
+            </div>
+            <div class="form-group">
+              <label for="subject" class="form-label">Subject</label>
+              <input type="text" id="subject" name="subject" class="form-input" value={subject} />
+            </div>
+            <div class="form-group">
+              <label for="message" class="form-label">Message</label>
+              <textarea id="message" name="message" rows="6" required class="form-input form-textarea"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    background: var(--carbon);
+    padding: calc(var(--nav-height) + var(--space-2xl)) 0 var(--space-2xl);
+    text-align: center;
+  }
+
+  .page-header h1 {
+    margin-top: var(--space-sm);
+  }
+
+  .contact-content {
+    padding: var(--space-3xl) 0;
+  }
+
+  .contact__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .contact__details {
+    margin-bottom: var(--space-xl);
+  }
+
+  .contact__detail {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid rgba(44, 39, 34, 0.1);
+  }
+
+  .contact__detail dt {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pewter);
+  }
+
+  .contact__detail dd {
+    color: var(--deep-umber);
+  }
+
+  .contact__detail a {
+    color: var(--deep-umber);
+  }
+
+  .contact__detail a:hover {
+    color: var(--aged-brass);
+  }
+
+  .contact__note {
+    color: var(--deep-umber);
+    line-height: 1.8;
+    font-size: 15px;
+    opacity: 0.8;
+  }
+
+  .contact__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .form-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pewter);
+  }
+
+  .form-input {
+    padding: 12px 16px;
+    background: var(--parchment);
+    border: 1px solid rgba(44, 39, 34, 0.15);
+    border-radius: var(--border-radius);
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--deep-umber);
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--aged-brass);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  @media (max-width: 768px) {
+    .contact__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

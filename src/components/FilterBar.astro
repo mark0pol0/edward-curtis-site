@@ -1,0 +1,252 @@
+---
+import products from '../data/products.json';
+
+const categories = [...new Set(products.map(p => p.category))].sort();
+const regions = [...new Set(products.map(p => p.additional_info?.Region).filter(Boolean))].sort();
+const tribes = [...new Set(products.map(p => p.additional_info?.['Tribal Nation']).filter(Boolean))].sort() as string[];
+const subjects = [...new Set(products.map(p => p.additional_info?.['Subject Matter']).filter(Boolean))].sort();
+
+const filterGroups = [
+  { label: 'Collection', key: 'category', values: categories },
+  { label: 'Region', key: 'region', values: regions },
+  { label: 'Tribal Nation', key: 'tribe', values: tribes },
+  { label: 'Subject', key: 'subject', values: subjects },
+];
+---
+<div class="filter-bar" id="filter-bar">
+  <div class="container">
+    <!-- Toggle row -->
+    <div class="filter-bar__header">
+      <button class="filter-bar__toggle" id="filter-toggle" type="button">
+        <svg class="filter-bar__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M1 3h14M3 8h10M5 13h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <span class="filter-bar__toggle-text">Filters</span>
+        <svg class="filter-bar__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <span class="filter-bar__summary" id="filter-summary"></span>
+      <button class="filter-bar__clear-btn" id="filter-clear" type="button">Clear All</button>
+    </div>
+
+    <!-- Filter groups (collapsible) -->
+    <div class="filter-bar__body" id="filter-body">
+      {filterGroups.map(group => (
+        <div class="filter-group">
+          <span class="filter-group__label">{group.label}</span>
+          <div class="filter-group__pills">
+            {group.values.map(value => (
+              <button
+                class="filter-pill"
+                data-filter-key={group.key}
+                data-filter-value={value}
+                type="button"
+              >
+                {value}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .filter-bar {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 100;
+    background: var(--carbon);
+    border-bottom: 1px solid rgba(176, 141, 87, 0.1);
+  }
+
+  /* Header row — always visible */
+  .filter-bar__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: 10px 0;
+  }
+
+  .filter-bar__toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--charcoal-umber);
+    border: 1px solid var(--slate-wash);
+    border-radius: var(--border-radius);
+    color: var(--warm-white);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: border-color var(--duration-fast) var(--ease-out);
+    flex-shrink: 0;
+  }
+
+  .filter-bar__toggle:hover {
+    border-color: var(--aged-brass);
+  }
+
+  .filter-bar__icon {
+    flex-shrink: 0;
+  }
+
+  .filter-bar__chevron {
+    flex-shrink: 0;
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .filter-bar.is-open .filter-bar__chevron {
+    transform: rotate(180deg);
+  }
+
+  .filter-bar__summary {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--aged-brass);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .filter-bar__clear-btn {
+    display: none;
+    padding: 6px 12px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--aged-brass);
+    background: none;
+    border: 1px solid var(--aged-brass);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+
+  .filter-bar__clear-btn.is-visible {
+    display: block;
+  }
+
+  .filter-bar__clear-btn:hover {
+    background: var(--aged-brass);
+    color: var(--obsidian);
+  }
+
+  /* Collapsible body */
+  .filter-bar__body {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-md);
+    row-gap: 10px;
+    align-items: center;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--duration-normal) var(--ease-out),
+                padding var(--duration-normal) var(--ease-out);
+    padding-bottom: 0;
+  }
+
+  .filter-bar.is-open .filter-bar__body {
+    max-height: 500px;
+    padding-bottom: var(--space-md);
+  }
+
+  .filter-group {
+    display: contents;
+  }
+
+  .filter-group__label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pewter);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .filter-group__pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .filter-pill {
+    padding: 6px 14px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--driftwood);
+    background: transparent;
+    border: 1px solid var(--slate-wash);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+
+  .filter-pill:hover {
+    color: var(--warm-white);
+    border-color: var(--warm-white);
+  }
+
+  .filter-pill.is-active {
+    background: var(--aged-brass);
+    color: var(--obsidian);
+    border-color: var(--aged-brass);
+    font-weight: 500;
+  }
+</style>
+
+<script>
+  const filterBar = document.getElementById('filter-bar');
+  const toggle = document.getElementById('filter-toggle');
+  const summary = document.getElementById('filter-summary');
+  const clearBtn = document.getElementById('filter-clear');
+
+  // Toggle open/closed
+  toggle?.addEventListener('click', () => {
+    filterBar?.classList.toggle('is-open');
+  });
+
+  // Start open
+  filterBar?.classList.add('is-open');
+
+  // Auto-collapse on scroll down
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > lastY + 60 && y > 300) {
+      filterBar?.classList.remove('is-open');
+    }
+    lastY = y;
+  }, { passive: true });
+
+  // Update summary + clear button visibility when filters change
+  function updateFilterUI() {
+    const active = document.querySelectorAll('.filter-pill.is-active');
+    const names = [...active].map(p => p.textContent?.trim()).filter(Boolean);
+    if (summary) {
+      summary.textContent = names.length > 0 ? names.join(' · ') : '';
+    }
+    clearBtn?.classList.toggle('is-visible', names.length > 0);
+  }
+
+  // Watch for class changes on pills
+  const observer = new MutationObserver(updateFilterUI);
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    observer.observe(pill, { attributes: true, attributeFilter: ['class'] });
+  });
+
+  updateFilterUI();
+</script>

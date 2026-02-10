@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryBand from '../components/CategoryBand.astro';
+import { getProductsByCategory, getLocalImage, getCategoryColor, getCategoryDescription, getCategorySlug, categories } from '../data/helpers';
+
+const categoryData = categories.map((cat, i) => {
+  const prods = getProductsByCategory(cat);
+  return {
+    name: cat,
+    description: getCategoryDescription(cat),
+    count: prods.length,
+    images: prods.slice(0, 3).map(p => getLocalImage(p)),
+    color: getCategoryColor(cat),
+    slug: getCategorySlug(cat),
+    index: i,
+  };
+});
+---
+<BaseLayout title="The Collection" description="Explore four distinct print processes — Goldtones, Platinumtones, Photogravures and Pigmented Ink by Edward S. Curtis.">
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <span class="label" style="color: var(--aged-brass);">The Collection</span>
+      <h1>Prints</h1>
+      <p class="page-header__subtitle">Preserving an American legacy, one print at a time</p>
+      <hr class="brass-rule brass-rule--center" style="margin-top: var(--space-lg);" />
+    </div>
+  </section>
+
+  <section class="collection-intro" style="background: var(--museum-linen);">
+    <div class="container">
+      <div class="text-container" style="text-align: center; padding: var(--space-2xl) 0;">
+        <p style="color: var(--deep-umber); line-height: 1.8; font-size: 16px;">
+          From moving portraits to stunning landscapes, Mountain Hawk offers the most sought-after Edward S. Curtis images portraying 19th-century Indian life of the southwest, plains and Northwest tribal nations. Our limited edition of 250 images photogravures for the first time, faithfully completes the set of 500 that Curtis originally intended in his epic work The North American Indian.
+        </p>
+        <p style="color: var(--deep-umber); line-height: 1.8; font-size: 16px;">
+          We create the highest quality collectible photogravures, goldtones and contemporary archival prints, offered at prices that make these enduring images more accessible. With each print, we produce a Certificate of Authenticity, hand embossed with the Mountain Hawk Master Printer's Mark — your assurance of source, process and quality.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {categoryData.map(cat => (
+    <CategoryBand
+      name={cat.name}
+      description={cat.description}
+      count={cat.count}
+      images={cat.images}
+      color={cat.color}
+      slug={cat.slug}
+      index={cat.index}
+    />
+  ))}
+
+  <!-- CTA -->
+  <section class="cta section-padding" style="background: var(--carbon); text-align: center;">
+    <div class="container">
+      <h2 class="reveal">Browse All Prints</h2>
+      <hr class="brass-rule brass-rule--center" />
+      <p class="reveal" data-delay="100" style="color: var(--driftwood); margin-bottom: var(--space-xl);">View all 40 prints across our four collections</p>
+      <a href="/shop/" class="btn-primary reveal" data-delay="200">Enter the Gallery</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    background: var(--carbon);
+    padding: calc(var(--nav-height) + var(--space-2xl)) 0 var(--space-2xl);
+    text-align: center;
+  }
+
+  .page-header h1 {
+    margin-top: var(--space-sm);
+  }
+
+  .page-header__subtitle {
+    color: var(--driftwood);
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 18px;
+    margin-top: var(--space-md);
+  }
+</style>

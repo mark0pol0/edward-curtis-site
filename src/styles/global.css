@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import './tokens.css';
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--warm-white);
+  background-color: var(--obsidian);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--driftwood);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+a:hover {
+  color: var(--warm-white);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--warm-white);
+}
+
+h1 { font-size: clamp(36px, 5vw, 67px); }
+h2 { font-size: clamp(28px, 3.5vw, 48px); }
+h3 { font-size: clamp(21px, 2.5vw, 32px); }
+h4 { font-size: clamp(18px, 2vw, 24px); }
+
+p {
+  margin-bottom: 1em;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Utility classes */
+.container {
+  width: 100%;
+  max-width: var(--max-content);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.text-container {
+  max-width: var(--max-text);
+  margin: 0 auto;
+}
+
+.section-padding {
+  padding: var(--space-3xl) 0;
+}
+
+.brass-rule {
+  width: 60px;
+  height: 1px;
+  background: var(--aged-brass);
+  border: none;
+  margin: var(--space-lg) 0;
+}
+
+.brass-rule--center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Category color utilities */
+.cat-goldtones { color: var(--cat-goldtones); }
+.cat-platinumtones { color: var(--cat-platinumtones); }
+.cat-photogravures { color: var(--cat-photogravures); }
+.cat-pigmented-ink { color: var(--cat-pigmented-ink); }
+
+/* Label style */
+.label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Price style */
+.price {
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--aged-brass);
+}
+
+/* Button styles */
+.btn-primary {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--aged-brass);
+  color: var(--obsidian);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: var(--border-radius);
+  transition: background var(--duration-fast) var(--ease-out);
+  text-align: center;
+}
+
+.btn-primary:hover {
+  background: var(--antique-gold);
+  color: var(--obsidian);
+}
+
+.btn-secondary {
+  display: inline-block;
+  padding: 12px 28px;
+  background: transparent;
+  color: var(--aged-brass);
+  border: 1px solid var(--aged-brass);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: var(--border-radius);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.btn-secondary:hover {
+  background: var(--aged-brass);
+  color: var(--obsidian);
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--aged-brass);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background: var(--aged-brass);
+  color: var(--obsidian);
+}

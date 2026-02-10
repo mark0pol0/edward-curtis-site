@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = [
+  {
+    slug: 'genesis',
+    title: 'Genesis',
+    excerpt: 'The story of how Mountain Hawk Fine Prints began and our commitment to preserving the legacy of Edward S. Curtis.',
+  },
+  {
+    slug: 'discovering-a-treasure',
+    title: 'Discovering a Treasure',
+    excerpt: 'How we discovered the original copperplates and began the journey to create museum-quality photogravures.',
+  },
+  {
+    slug: 'getting-exclusive-rights',
+    title: 'Getting Exclusive Rights',
+    excerpt: 'The process of securing exclusive rights to reproduce Curtis\'s iconic images using his original techniques.',
+  },
+  {
+    slug: 'the-beauty-is-in-the-details',
+    title: 'The Beauty Is In The Details',
+    excerpt: 'A look at the meticulous craftsmanship behind every Mountain Hawk print.',
+  },
+  {
+    slug: 'an-unexpected-catalyst',
+    title: 'An Unexpected Catalyst for the Rejuvenation of Creativity',
+    excerpt: 'How the passion for Curtis\'s work sparked a creative renewal in fine art printing.',
+  },
+  {
+    slug: 'nbc-9-news-feature',
+    title: 'Paul Unks Featured on NBC 9 News',
+    excerpt: 'Mountain Hawk\'s Paul Unks shares the story of Edward Curtis prints on NBC 9 News.',
+  },
+];
+---
+<BaseLayout title="News" description="News and stories from Mountain Hawk Fine Prints about Edward S. Curtis and the art of fine printing.">
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <span class="label" style="color: var(--aged-brass);">Stories</span>
+      <h1>News</h1>
+    </div>
+  </section>
+
+  <!-- Posts -->
+  <section class="news-content" style="background: var(--museum-linen);">
+    <div class="container">
+      <div class="news__list text-container">
+        {posts.map((post, i) => (
+          <article class="news__item reveal" data-delay={String(i * 80)}>
+            <a href={`/news/${post.slug}/`} class="news__link">
+              <h2 class="news__title">{post.title}</h2>
+              <p class="news__excerpt">{post.excerpt}</p>
+              <span class="news__read-more">Read More</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    background: var(--carbon);
+    padding: calc(var(--nav-height) + var(--space-2xl)) 0 var(--space-2xl);
+    text-align: center;
+  }
+
+  .page-header h1 {
+    margin-top: var(--space-sm);
+  }
+
+  .news-content {
+    padding: var(--space-3xl) 0;
+  }
+
+  .news__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .news__item {
+    border-bottom: 1px solid rgba(44, 39, 34, 0.1);
+  }
+
+  .news__link {
+    display: block;
+    padding: var(--space-xl) 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .news__link:hover {
+    opacity: 0.8;
+  }
+
+  .news__title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 28px;
+    color: var(--deep-umber);
+    margin-bottom: var(--space-sm);
+    line-height: 1.3;
+  }
+
+  .news__excerpt {
+    color: var(--deep-umber);
+    line-height: 1.7;
+    opacity: 0.7;
+    margin-bottom: var(--space-md);
+  }
+
+  .news__read-more {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--aged-brass);
+  }
+</style>

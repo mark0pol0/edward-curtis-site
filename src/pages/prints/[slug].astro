@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuoteBlock from '../../components/QuoteBlock.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getAllProducts, getSlug, getLocalImage, getAllLocalImages, getRelatedProducts, getCategoryColor } from '../../data/helpers';
+
+export function getStaticPaths() {
+  const products = getAllProducts();
+  return products.map(product => ({
+    params: { slug: getSlug(product) },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const mainImage = getLocalImage(product);
+const allImages = getAllLocalImages(product);
+const related = getRelatedProducts(product, 5);
+const catColor = getCategoryColor(product.category);
+const slug = getSlug(product);
+
+const info = product.additional_info || {};
+const metadata = [
+  { label: 'Print Type', value: info['Print Type'] },
+  { label: 'Region', value: info['Region'] },
+  { label: 'Tribal Nation', value: info['Tribal Nation'] },
+  { label: 'Subject', value: info['Subject Matter'] },
+].filter(m => m.value);
+
+const inquirySubject = encodeURIComponent(`Inquiry: ${product.title} (${product.category})`);
+const inquiryEmail = `mailto:curtisprints@comcast.net?subject=${inquirySubject}`;
+---
+<BaseLayout title={product.title} description={product.short_description || `${product.title} — ${product.category} fine art print by Edward S. Curtis`}>
+  <Lightbox />
+
+  <!-- Artwork Hero -->
+  <section class="product-hero">
+    <div class="product-hero__image-wrap">
+      <button
+        class="product-hero__image-btn"
+        onclick={`openLightbox('${mainImage}', '${product.title.replace(/'/g, "\\'")} by Edward S. Curtis')`}
+        aria-label="View full size image"
+      >
+        <img
+          src={mainImage}
+          alt={`${product.title} by Edward S. Curtis`}
+          class="product-hero__image"
+          loading="eager"
+          decoding="async"
+        />
+      </button>
+    </div>
+    <div class="product-hero__info">
+      <h1 class="product-hero__title">{product.title}</h1>
+      <hr class="brass-rule brass-rule--center" />
+      <span class="label" style={`color: ${catColor}`}>{product.category}</span>
+    </div>
+  </section>
+
+  <!-- Placard Section -->
+  <section class="placard" style="background: var(--carbon);">
+    <div class="container">
+      <div class="placard__inner">
+        <!-- Left column: quote + metadata -->
+        <div class="placard__left">
+          {product.short_description && (
+            <div class="placard__quote">
+              <QuoteBlock quote={product.short_description} />
+            </div>
+          )}
+
+          {metadata.length > 0 && (
+            <dl class="placard__metadata">
+              {metadata.map(m => (
+                <div class="placard__meta-row">
+                  <dt class="placard__meta-label">{m.label}</dt>
+                  <dd class="placard__meta-value">{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+
+        <!-- Right column: acquire section -->
+        <div class="placard__right">
+          <h2 class="placard__acquire-title">Acquire This Print</h2>
+          <hr class="brass-rule" />
+          <p class="placard__price">{product.price}</p>
+
+          {allImages.length > 1 && (
+            <div class="placard__gallery">
+              <span class="label" style="color: var(--driftwood); margin-bottom: var(--space-sm); display: block;">Additional Views</span>
+              <div class="placard__thumbs">
+                {allImages.slice(0, 5).map((img, i) => (
+                  <button
+                    class:list={['placard__thumb', { 'placard__thumb--active': i === 0 }]}
+                    onclick={`openLightbox('${img}', '${product.title.replace(/'/g, "\\'")} — view ${i + 1}')`}
+                    aria-label={`View image ${i + 1}`}
+                  >
+                    <img src={img} alt={`${product.title} — view ${i + 1}`} loading="lazy" decoding="async" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <a href={inquiryEmail} class="btn-primary placard__inquire">
+            Inquire About This Print
+          </a>
+          <p class="placard__phone">
+            Or call <a href="tel:7203317215">720-331-7215</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Prints -->
+  {related.length > 0 && (
+    <section class="related section-padding" style="background: var(--warm-stone);">
+      <div class="container">
+        <span class="label" style="color: var(--aged-brass);">From This Collection</span>
+        <h3 style="margin-top: var(--space-sm); margin-bottom: var(--space-xl);">More {product.category}</h3>
+        <div class="related__grid">
+          {related.map((p, i) => (
+            <ProductCard
+              title={p.title}
+              slug={getSlug(p)}
+              image={getLocalImage(p)}
+              category={p.category}
+              price={p.price}
+              index={i}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  /* Product Hero */
+  .product-hero {
+    background: var(--obsidian);
+    padding-top: var(--nav-height);
+    text-align: center;
+    padding-bottom: var(--space-2xl);
+  }
+
+  .product-hero__image-wrap {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-2xl) var(--space-lg);
+    min-height: 50vh;
+    align-items: center;
+  }
+
+  .product-hero__image-btn {
+    background: none;
+    border: none;
+    cursor: zoom-in;
+    padding: 0;
+    max-width: 70vw;
+    max-height: 80vh;
+  }
+
+  .product-hero__image {
+    max-height: 70vh;
+    max-width: 70vw;
+    object-fit: contain;
+  }
+
+  .product-hero__info {
+    padding: 0 var(--space-lg);
+  }
+
+  .product-hero__title {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 300;
+  }
+
+  /* Placard */
+  .placard {
+    padding: var(--space-3xl) 0;
+  }
+
+  .placard__inner {
+    display: grid;
+    grid-template-columns: 55% 45%;
+    gap: var(--space-2xl);
+  }
+
+  .placard__quote {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .placard__metadata {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .placard__meta-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.1);
+  }
+
+  .placard__meta-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--driftwood);
+  }
+
+  .placard__meta-value {
+    color: var(--warm-white);
+    font-size: 15px;
+  }
+
+  .placard__acquire-title {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 300;
+  }
+
+  .placard__price {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 24px;
+    color: var(--aged-brass);
+    margin-bottom: var(--space-xl);
+  }
+
+  .placard__gallery {
+    margin-bottom: var(--space-xl);
+  }
+
+  .placard__thumbs {
+    display: flex;
+    gap: var(--space-sm);
+  }
+
+  .placard__thumb {
+    width: 72px;
+    height: 72px;
+    padding: 0;
+    background: var(--charcoal-umber);
+    border: 1px solid var(--slate-wash);
+    cursor: pointer;
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .placard__thumb:hover,
+  .placard__thumb--active {
+    border-color: var(--aged-brass);
+  }
+
+  .placard__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .placard__inquire {
+    display: block;
+    width: 100%;
+    margin-bottom: var(--space-md);
+  }
+
+  .placard__phone {
+    font-size: 14px;
+    color: var(--driftwood);
+    text-align: center;
+  }
+
+  .placard__phone a {
+    color: var(--warm-white);
+  }
+
+  .placard__phone a:hover {
+    color: var(--aged-brass);
+  }
+
+  /* Related */
+  .related__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-xl);
+  }
+
+  @media (max-width: 768px) {
+    .placard__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .product-hero__image-btn {
+      max-width: 90vw;
+    }
+
+    .product-hero__image {
+      max-width: 90vw;
+    }
+  }
+</style>

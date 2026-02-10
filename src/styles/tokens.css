@@ -1,0 +1,57 @@
+:root {
+  /* Foundations — dark backgrounds */
+  --obsidian: #1a1a18;
+  --carbon: #2c2b28;
+  --charcoal-umber: #3b3835;
+
+  /* Surfaces */
+  --warm-stone: #4a4541;
+  --museum-linen: #e8e0d4;
+  --parchment: #f2ebe0;
+  --slate-wash: #6b6560;
+
+  /* Accents */
+  --aged-brass: #b08d57;
+  --antique-gold: #c9a84c;
+  --warm-patina: #8a7650;
+  --cool-platinum: #9ca3a8;
+
+  /* Category colors */
+  --cat-goldtones: #c9a84c;
+  --cat-platinumtones: #9ca3a8;
+  --cat-photogravures: #a08468;
+  --cat-pigmented-ink: #7d8c72;
+
+  /* Text */
+  --warm-white: #ede7dd;
+  --deep-umber: #2c2722;
+  --driftwood: #9b9189;
+  --pewter: #7a746d;
+
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-quote: 'EB Garamond', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 128px;
+
+  /* Layout */
+  --nav-height: 64px;
+  --max-content: 1280px;
+  --max-text: 720px;
+  --border-radius: 0px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-slow: 600ms;
+}

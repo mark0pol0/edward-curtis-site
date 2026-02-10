@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Post {
+  slug: string;
+  title: string;
+  content: string;
+}
+
+export function getStaticPaths() {
+  const posts: Post[] = [
+    {
+      slug: 'genesis',
+      title: 'Genesis',
+      content: 'The story of how Mountain Hawk Fine Prints began is one of passion, dedication, and a deep respect for the artistry of Edward S. Curtis. What started as an appreciation for Curtis\'s remarkable body of work grew into a mission: to preserve and share these extraordinary images with the world, created as the artist intended.',
+    },
+    {
+      slug: 'discovering-a-treasure',
+      title: 'Discovering a Treasure',
+      content: 'The discovery of the original copperplates used by Edward S. Curtis was a pivotal moment. These plates, preserved through decades, held the potential to create photogravures of unprecedented quality — prints that could honor Curtis\'s original vision with a fidelity never before possible.',
+    },
+    {
+      slug: 'getting-exclusive-rights',
+      title: 'Getting Exclusive Rights',
+      content: 'Securing exclusive rights to reproduce Curtis\'s iconic images using his original techniques was a journey that required persistence, respect for the work, and a commitment to maintaining the highest standards of quality and authenticity.',
+    },
+    {
+      slug: 'the-beauty-is-in-the-details',
+      title: 'The Beauty Is In The Details',
+      content: 'Every Mountain Hawk print reflects meticulous attention to detail — from the selection of archival-quality materials to the precise calibration of each printing process. The beauty of these prints lies not just in the images themselves, but in the craft that brings them to life.',
+    },
+    {
+      slug: 'an-unexpected-catalyst',
+      title: 'An Unexpected Catalyst for the Rejuvenation of Creativity',
+      content: 'Working with Curtis\'s photographs has proven to be an unexpected source of creative inspiration. The depth, emotion, and artistry captured in each image continues to spark new approaches to the art of fine printing, pushing the boundaries of what\'s possible in reproduction quality.',
+    },
+    {
+      slug: 'nbc-9-news-feature',
+      title: 'Paul Unks Featured on NBC 9 News',
+      content: 'Mountain Hawk\'s Paul Unks was featured on NBC 9 News, sharing the remarkable story behind the Edward Curtis prints and the painstaking process of creating museum-quality reproductions from original copperplates.',
+    },
+  ];
+
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+<BaseLayout title={post.title} description={post.content.slice(0, 160)}>
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <span class="label" style="color: var(--aged-brass);">News</span>
+      <h1>{post.title}</h1>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="post-content" style="background: var(--museum-linen);">
+    <div class="container">
+      <div class="text-container reveal">
+        <p style="color: var(--deep-umber); line-height: 1.8; font-size: 16px;">
+          {post.content}
+        </p>
+        <hr class="brass-rule" style="margin: var(--space-2xl) 0;" />
+        <a href="/news/" class="back-link">&larr; Back to News</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    background: var(--carbon);
+    padding: calc(var(--nav-height) + var(--space-2xl)) 0 var(--space-2xl);
+    text-align: center;
+  }
+
+  .page-header h1 {
+    margin-top: var(--space-sm);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .post-content {
+    padding: var(--space-3xl) 0;
+  }
+
+  .back-link {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--aged-brass);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .back-link:hover {
+    color: var(--antique-gold);
+  }
+</style>

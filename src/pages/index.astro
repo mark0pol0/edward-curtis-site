@@ -1,0 +1,361 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuoteBlock from '../components/QuoteBlock.astro';
+import { getAllProducts, getLocalImage, getSlug, getProductsByCategory, getCategoryColor, categories } from '../data/helpers';
+
+const products = getAllProducts();
+
+// Hero image — Cañon de Chelly goldtone (transparent PNG, blends with Obsidian)
+const heroProduct = products.find(p => p.title.includes('Chelly') && p.category === 'Goldtones') || products[0];
+const heroImage = '/images/products/canon-de-chelly-goldtones/goldtone_canondechelly_batwing.png';
+
+// Featured work — pick a portrait with a quote
+const featuredProduct = products.find(p =>
+  p.additional_info?.['Subject Matter'] === 'Portrait' && p.short_description
+) || products[1];
+const featuredImage = getLocalImage(featuredProduct);
+
+// Preferred landscape representatives per category (hand-picked)
+const categoryReps: Record<string, string> = {
+  'Platinumtones': '/images/products/flathead-camp-platinumtones/platinumtone_flatheadcamp_batwing.png',
+};
+
+// Category panels
+const categoryPanels = categories.map(cat => {
+  const catProducts = getProductsByCategory(cat);
+  const representative = catProducts[0];
+  return {
+    name: cat,
+    count: catProducts.length,
+    image: categoryReps[cat] || (representative ? getLocalImage(representative) : ''),
+    color: getCategoryColor(cat),
+    slug: cat.toLowerCase().replace(/\s+/g, '-'),
+  };
+});
+
+// Craft images — pick 3 different frame/product images
+const craftImages = products.slice(0, 3).map(p => getLocalImage(p));
+---
+<BaseLayout title="Preserving an American Legacy">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__image-wrap">
+      <img
+        src={heroImage}
+        alt={`${heroProduct.title} by Edward S. Curtis`}
+        class="hero__image"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+    <div class="hero__content">
+      <h1 class="hero__title">Preserving an American Legacy</h1>
+      <hr class="brass-rule brass-rule--center" />
+      <p class="hero__subtitle">Fine art prints by Edward S. Curtis</p>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">
+      <span class="hero__scroll-line"></span>
+    </div>
+  </section>
+
+  <!-- The Collection -->
+  <section class="collection section-padding" style="background: var(--warm-stone);">
+    <div class="container">
+      <div class="collection__header reveal">
+        <span class="label" style="color: var(--aged-brass);">The Collection</span>
+        <h2>Four Distinct Processes</h2>
+        <hr class="brass-rule" />
+      </div>
+      <div class="collection__grid">
+        {categoryPanels.map((panel, i) => (
+          <a href={`/shop/#${panel.slug}`} class="collection__panel reveal" data-delay={String(i * 100)}>
+            <img src={panel.image} alt={`${panel.name} prints`} loading="lazy" decoding="async" class="collection__panel-img" />
+            <div class="collection__panel-overlay"></div>
+            <div class="collection__panel-content">
+              <span class="collection__panel-name">{panel.name}</span>
+              <span class="collection__panel-count" style={`color: ${panel.color}`}>{panel.count} prints</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Work -->
+  <section class="featured section-padding" style="background: var(--carbon);">
+    <div class="container">
+      <div class="featured__inner">
+        <div class="featured__image reveal">
+          <a href={`/prints/${getSlug(featuredProduct)}/`}>
+            <img
+              src={featuredImage}
+              alt={`${featuredProduct.title} by Edward S. Curtis`}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        </div>
+        <div class="featured__content reveal" data-delay="200">
+          <span class="label" style="color: var(--aged-brass);">Featured Work</span>
+          <h2 class="featured__title">{featuredProduct.title}</h2>
+          <hr class="brass-rule" />
+          {featuredProduct.short_description && (
+            <QuoteBlock quote={featuredProduct.short_description} />
+          )}
+          <a href={`/prints/${getSlug(featuredProduct)}/`} class="btn-secondary" style="margin-top: var(--space-xl);">
+            View Print
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Craft -->
+  <section class="craft section-padding" style="background: var(--charcoal-umber);">
+    <div class="container">
+      <div class="craft__inner reveal">
+        <div class="craft__images">
+          {craftImages.map((img, i) => (
+            <div class="craft__img-wrap">
+              <img src={img} alt="Detail of the fine printing craft" loading="lazy" decoding="async" />
+            </div>
+          ))}
+        </div>
+        <div class="craft__text">
+          <span class="label" style="color: var(--aged-brass);">The Craft</span>
+          <h2>Mountain Hawk Fine Prints</h2>
+          <hr class="brass-rule" />
+          <p style="color: var(--driftwood); line-height: 1.8;">
+            We create the highest quality collectible photogravures, goldtones and contemporary archival prints, offered at prices that make these enduring images more accessible. With each print, we produce a Certificate of Authenticity, hand embossed with the Mountain Hawk Master Printer's Mark.
+          </p>
+          <a href="/about/" class="btn-secondary" style="margin-top: var(--space-lg);">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="mission section-padding" style="background: var(--museum-linen);">
+    <div class="container">
+      <div class="mission__inner text-container reveal">
+        <span class="label" style="color: var(--warm-patina);">Our Mission</span>
+        <h2 style="color: var(--deep-umber); margin-top: var(--space-sm);">Preserving an American Legacy, One Print at a Time</h2>
+        <hr class="brass-rule" />
+        <p style="color: var(--deep-umber); line-height: 1.8; font-size: 16px;">
+          From moving portraits to stunning landscapes, Mountain Hawk offers the most sought-after Edward S. Curtis images portraying 19th-century Indian life of the southwest, plains and Northwest tribal nations.
+        </p>
+        <p style="color: var(--deep-umber); line-height: 1.8; font-size: 16px;">
+          A portion of the proceeds from Mountain Hawk print sales goes to support American Indian scholarships and support Native American culture.
+        </p>
+        <a href="/collection/" class="btn-primary" style="margin-top: var(--space-xl);">Explore the Collection</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero — full-bleed with text below */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: var(--obsidian);
+  }
+
+  .hero__image-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--nav-height) + var(--space-xl)) var(--space-lg) 0;
+    width: 100%;
+  }
+
+  .hero__image {
+    max-height: 70vh;
+    max-width: 90vw;
+    object-fit: contain;
+  }
+
+  .hero__content {
+    text-align: center;
+    padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  }
+
+  .hero__title {
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  .hero__subtitle {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--driftwood);
+    margin-top: var(--space-md);
+  }
+
+  .hero__scroll {
+    position: absolute;
+    bottom: var(--space-xl);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+
+  .hero__scroll-line {
+    display: block;
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--aged-brass), transparent);
+    animation: scroll-hint 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-hint {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* Collection grid */
+  .collection__header {
+    text-align: center;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .collection__header h2 {
+    margin-top: var(--space-sm);
+  }
+
+  .collection__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  .collection__panel {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid transparent;
+    transition: border-color var(--duration-fast) var(--ease-out);
+    background: var(--charcoal-umber);
+  }
+
+  .collection__panel:hover {
+    border-color: var(--aged-brass);
+  }
+
+  .collection__panel-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    padding: var(--space-lg);
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .collection__panel:hover .collection__panel-img {
+    transform: scale(1.03);
+  }
+
+  .collection__panel-overlay {
+    display: none;
+  }
+
+  .collection__panel-content {
+    padding: 0 var(--space-lg) var(--space-lg);
+  }
+
+  .collection__panel-name {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--warm-white);
+    margin-bottom: var(--space-xs);
+  }
+
+  .collection__panel-count {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Featured */
+  .featured__inner {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .featured__image img {
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+  }
+
+  .featured__title {
+    font-size: clamp(28px, 3vw, 42px);
+    margin-top: var(--space-sm);
+  }
+
+  /* Craft */
+  .craft__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .craft__images {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+
+  .craft__img-wrap img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* Mission */
+  .mission__inner {
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .hero__image-wrap {
+      padding: var(--space-lg);
+    }
+
+    .collection__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .featured__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .craft__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .craft__images {
+      order: -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__scroll-line {
+      animation: none;
+      opacity: 0.5;
+    }
+  }
+</style>
